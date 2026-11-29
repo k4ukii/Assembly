@@ -1,0 +1,31 @@
+.text
+.globl difference_of_squares
+
+difference_of_squares:
+    li $t0, 1           # contador i = 1
+    li $t2, 0           # soma simples 
+    li $t3, 0           # soma dos quadrados 
+
+inicio_loop:
+    bgt $t0, $a0, quadrado_soma   
+
+    add $t2, $t2, $t0             
+    addi $t0, $t0, 1              
+    j inicio_loop
+
+quadrado_soma:
+    mul $t2, $t2, $t2             
+    li $t0, 1                    
+
+soma_quadrados:
+    bgt $t0, $a0, resultado       
+
+    mul $t4, $t0, $t0             
+    add $t3, $t3, $t4             
+
+    addi $t0, $t0, 1             
+    j soma_quadrados
+
+resultado:
+    sub $v0, $t2, $t3             
+    jr $ra                        
